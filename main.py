@@ -25,7 +25,9 @@ def load_entry():
             text = handle.read().strip()
     except (OSError, UnicodeDecodeError):
         text = ""
-    return text or ENTRY
+    if text:
+        return text
+    return ENTRY
 
 
 def main():
